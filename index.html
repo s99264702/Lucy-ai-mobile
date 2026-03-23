@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🦞 Lucy AI Command Center</title>
+
+<style>
+body {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #fff8f0;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #d84315;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.btn {
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 16px;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* colors */
+.b1 { background:#ffe5d9; }
+.b2 { background:#d9f0ff; }
+.b3 { background:#e6ffe6; }
+.b4 { background:#fff3e6; }
+.b5 { background:#f3e6ff; }
+.b6 { background:#fff0f0; }
+.b7 { background:#e6f7ff; }
+.b8 { background:#fff8e6; }
+
+.copy-all {
+    margin-top: 20px;
+    padding: 16px;
+    width: 100%;
+    background: #ffeb3b;
+    border-radius: 14px;
+    font-size: 16px;
+    border: none;
+}
+
+.msg {
+    text-align: center;
+    margin-top: 15px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦞 Lucy AI Command Center</h1>
+
+<div class="grid">
+<button class="btn b1" onclick="copy(1)">🦞 #1 Information Assistant</button>
+<button class="btn b2" onclick="copy(2)">🦞 #2 Learning Assistant</button>
+<button class="btn b3" onclick="copy(3)">🦞 #3 Spiritual Reflection</button>
+<button class="btn b4" onclick="copy(4)">🦞 #4 Health & Fat Loss</button>
+<button class="btn b5" onclick="copy(5)">🦞 #5 Aesthetic & Creativity</button>
+<button class="btn b6" onclick="copy(6)">🦞 #6 Critical Thinking</button>
+<button class="btn b7" onclick="copy(7)">🦞 #7 Social & Communication</button>
+<button class="btn b8" onclick="copy(8)">🦞 #8 💰 Income Assistant</button>
+</div>
+
+<button class="copy-all" onclick="copyAll()">🦞 Copy All Prompts</button>
+
+<div class="msg" id="msg">Tap a lobster 🦞</div>
+
+<script>
+
+const prompts = {
+1:`You are my information analyst...
+Input: {{your content}}`,
+
+2:`You are my learning coach...
+Input: {{your content}}`,
+
+3:`You are a humble spiritual companion...
+Input: {{your reflection}}`,
+
+4:`You are my health coach...
+Input: {{daily log}}`,
+
+5:`You are my aesthetic coach...
+Input: {{content}}`,
+
+6:`You are a rational thinker...
+Input: {{thought}}`,
+
+7:`You are a tactful communicator...
+Input: {{message}}`,
+
+8:`You are my side-income advisor...
+Input: {{skills}}`
+};
+
+function copy(id){
+    navigator.clipboard.writeText(prompts[id]);
+    document.getElementById("msg").innerText = "Copied 🦞 #" + id;
+}
+
+function copyAll(){
+    let all = Object.values(prompts).join("\n\n---\n\n");
+    navigator.clipboard.writeText(all);
+    document.getElementById("msg").innerText = "Copied ALL 🦞";
+}
+
+</script>
+
+</body>
+</html>
